@@ -1,0 +1,139 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "intro",
+      "start": 0.0,
+      "end": 17.618
+    },
+    {
+      "id": "akun",
+      "start": 17.618,
+      "end": 31.86
+    },
+    {
+      "id": "lapor",
+      "start": 31.86,
+      "end": 47.086
+    },
+    {
+      "id": "pantau",
+      "start": 47.086,
+      "end": 60.48
+    },
+    {
+      "id": "ikut",
+      "start": 60.48,
+      "end": 74.618
+    },
+    {
+      "id": "peringatan",
+      "start": 74.618,
+      "end": 89.02
+    },
+    {
+      "id": "penutup",
+      "start": 89.02,
+      "end": 103.926
+    }
+  ],
+  "sentences": [
+    {
+      "scene": "intro",
+      "text": "Pernah lewat jalan berlubang, trotoar rusak, dan dibiarkan berbulan-bulan?",
+      "start": 0.35,
+      "end": 6.566
+    },
+    {
+      "scene": "intro",
+      "text": "Nah, kenalan dulu sama LaporJalan. Aplikasi untuk melaporkan jalan rusak, langsung dari ponselmu.",
+      "start": 6.886,
+      "end": 16.918
+    },
+    {
+      "scene": "akun",
+      "text": "Pertama, buat akun dulu.",
+      "start": 17.968,
+      "end": 21.352
+    },
+    {
+      "scene": "akun",
+      "text": "Gampang kok. Cukup username dan password, tanpa email.",
+      "start": 21.672,
+      "end": 27.456
+    },
+    {
+      "scene": "akun",
+      "text": "Setelah itu, tinggal masuk.",
+      "start": 27.776,
+      "end": 31.16
+    },
+    {
+      "scene": "lapor",
+      "text": "Kedua, ketuk tombol Lapor.",
+      "start": 32.21,
+      "end": 35.522
+    },
+    {
+      "scene": "lapor",
+      "text": "Foto kerusakannya, lalu pilih jenis dan seberapa parah.",
+      "start": 35.842,
+      "end": 41.05
+    },
+    {
+      "scene": "lapor",
+      "text": "Lokasinya terisi otomatis, jadi tinggal kirim.",
+      "start": 41.37,
+      "end": 46.386
+    },
+    {
+      "scene": "pantau",
+      "text": "Ketiga, pantau lewat peta.",
+      "start": 47.436,
+      "end": 50.892
+    },
+    {
+      "scene": "pantau",
+      "text": "Tiap laporan punya status: menunggu, diverifikasi, diproses, sampai selesai.",
+      "start": 51.212,
+      "end": 59.78
+    },
+    {
+      "scene": "ikut",
+      "text": "Kamu juga bisa ikut membantu.",
+      "start": 60.83,
+      "end": 64.142
+    },
+    {
+      "scene": "ikut",
+      "text": "Beri suka, tulis komentar, dan konfirmasi, apakah jalannya masih rusak, atau sudah diperbaiki.",
+      "start": 64.462,
+      "end": 73.918
+    },
+    {
+      "scene": "peringatan",
+      "text": "Terakhir, nyalakan peringatan area berbahaya di menu Profil.",
+      "start": 74.968,
+      "end": 80.2
+    },
+    {
+      "scene": "peringatan",
+      "text": "Jadi begitu kamu berada dalam dua ratus meter dari kerusakan parah, aplikasi langsung memberi tahu.",
+      "start": 80.52,
+      "end": 88.32
+    },
+    {
+      "scene": "penutup",
+      "text": "Dan kalau jalannya sudah diperbaiki, laporannya pindah ke daftar Laporan Selesai.",
+      "start": 89.37,
+      "end": 95.754
+    },
+    {
+      "scene": "penutup",
+      "text": "LaporJalan. Laporkan, pantau, sampai diperbaiki.",
+      "start": 96.074,
+      "end": 103.226
+    }
+  ],
+  "total": 103.926
+}
