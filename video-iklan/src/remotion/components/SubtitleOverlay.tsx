@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame, interpolate } from 'remotion';
+import { useCurrentFrame, interpolate, Easing } from 'remotion';
 import { COLORS, FONTS } from '../constants';
 
 interface SubtitleItem {
@@ -26,9 +26,27 @@ export const SubtitleOverlay: React.FC<{ isVertical?: boolean }> = ({ isVertical
 
   if (!activeSub) return null;
 
-  // Smooth fade in per subtitle
+  const duration = activeSub.end - activeSub.start;
   const localTime = time - activeSub.start;
-  const opacity = interpolate(localTime, [0, 0.12], [0, 1], {
+  const timeRemaining = activeSub.end - time;
+
+  // Smooth cinematic ease-in and ease-out
+  const fadeIn = interpolate(localTime, [0, 0.16], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+
+  const fadeOut = interpolate(timeRemaining, [0, 0.14], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.in(Easing.quad),
+  });
+
+  const opacity = Math.min(fadeIn, fadeOut);
+
+  // Subtle natural micro slide-up on entrance
+  const translateY = interpolate(fadeIn, [0, 1], [6, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -37,37 +55,55 @@ export const SubtitleOverlay: React.FC<{ isVertical?: boolean }> = ({ isVertical
     <div
       style={{
         position: 'absolute',
-        bottom: isVertical ? 80 : 32,
+        // Safe bottom margins: 110px for 9:16 mobile safe zone (~5.7%), 50px for 16:9 desktop/web safe zone (~4.6%)
+        bottom: isVertical ? 110 : 50,
         left: 0,
         right: 0,
         display: 'flex',
         justifyContent: 'center',
-        padding: isVertical ? '0 32px' : '0 40px',
+        padding: isVertical ? '0 40px' : '0 60px',
         zIndex: 900,
         pointerEvents: 'none',
         opacity,
+        transform: `translateY(${translateY}px)`,
       }}
     >
       <div
         style={{
-          backgroundColor: 'rgba(6, 45, 36, 0.94)',
-          backdropFilter: 'blur(10px)',
+          position: 'relative',
+          backgroundColor: 'rgba(5, 38, 30, 0.95)',
+          backdropFilter: 'blur(16px)',
           color: COLORS.cream,
           fontFamily: FONTS.title,
-          fontSize: isVertical ? 35 : 27,
+          fontSize: isVertical ? 34 : 28,
           fontWeight: 700,
           letterSpacing: 0.5,
           lineHeight: 1.25,
           textAlign: 'center',
-          padding: isVertical ? '14px 30px' : '10px 24px',
+          padding: isVertical ? '14px 34px' : '11px 28px',
           borderRadius: 20,
-          border: '2px solid rgba(255, 255, 255, 0.9)',
-          boxShadow: '0 8px 30px rgba(0, 0, 0, 0.55)',
-          maxWidth: isVertical ? 920 : 960,
-          textShadow: '0 2px 4px rgba(0,0,0,0.6)',
+          border: '2px solid rgba(255, 255, 255, 0.94)',
+          boxShadow:
+            '0 14px 36px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35)',
+          maxWidth: isVertical ? 920 : 1050,
+          textShadow: '0 2px 6px rgba(0, 0, 0, 0.7)',
+          overflow: 'hidden',
         }}
       >
-        {activeSub.text}
+        {/* Subtle top specular sheen */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '45%',
+            background:
+              'linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <span style={{ position: 'relative', zIndex: 2 }}>{activeSub.text}</span>
       </div>
     </div>
   );

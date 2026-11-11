@@ -5,6 +5,9 @@ interface PhoneFrameProps {
   width?: number;
   height?: number;
   scale?: number;
+  tiltX?: number;
+  tiltY?: number;
+  floatY?: number;
   style?: React.CSSProperties;
 }
 
@@ -13,6 +16,9 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
   width = 500,
   height,
   scale = 1,
+  tiltX = 0,
+  tiltY = 0,
+  floatY = 0,
   style = {},
 }) => {
   const finalHeight = height ?? Math.round((width - 28) * (2400 / 1080) + 28);
@@ -22,13 +28,13 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
       style={{
         width,
         height: finalHeight,
-        transform: `scale(${scale})`,
+        transform: `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(${floatY}px) scale(${scale})`,
         transformOrigin: 'center center',
-        backgroundColor: '#1E2325',
+        backgroundColor: '#1C2022',
         borderRadius: 50,
         padding: 14,
         boxShadow:
-          '0 30px 80px rgba(0, 0, 0, 0.45), 0 10px 25px rgba(0, 0, 0, 0.3), inset 0 0 2px 2px rgba(255, 255, 255, 0.15)',
+          '0 35px 90px rgba(0, 0, 0, 0.5), 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 2px 2px rgba(255, 255, 255, 0.18)',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
