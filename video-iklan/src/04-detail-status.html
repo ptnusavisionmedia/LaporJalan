@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="layar.css">
+<style>
+.ph{width:100%;height:210px;object-fit:cover;display:block}
+.b{padding:14px 16px}.b h2{font-size:22px;line-height:1.15}.b p{margin:6px 0 12px;color:var(--text)}
+.steps{display:flex;align-items:flex-start;margin:6px 0 14px}
+.st{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--muted);position:relative}
+.st:before{content:'';position:absolute;top:13px;left:-50%;right:50%;height:3px;background:#c9d1cd}.st:first-child:before{display:none}
+.st .n{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;margin:0 auto 4px;background:#e6ebe8;display:grid;place-items:center;font-weight:700;color:var(--muted)}
+.st.done .n{background:var(--g7);color:#fff}.st.done:before{background:var(--g7)}
+.st.now .n{background:var(--yel);color:#3a2a00;box-shadow:0 0 0 5px rgba(242,183,5,.3)}.st.now:before{background:var(--g7)}.st.now{color:var(--ink)}
+.tl{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.tl i{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}
+.tl b{color:var(--ink);display:block;font-size:13px}.tl small{color:var(--muted)}
+.vote{display:flex;gap:10px;margin-top:12px}.vote div{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:700;border:1.5px solid #c3cbc7;background:#fff;font-size:12.5px}
+</style>
+<body>
+<div class="status" style="position:absolute;z-index:2;color:#fff;width:100%"><span>09.44</span><span>5G<i></i></span></div>
+<img class="ph" src="../assets/foto/area-berbahaya.png">
+<div class="b">
+<span class="badge s-diproses">Diproses</span>
+<h2 style="margin-top:8px">Lubang besar di tengah jalan</h2>
+<p>Lubang dalam di Jl. Melati Raya, dekat sekolah. Berbahaya bagi pengendara motor.</p>
+<div class="steps"><div class="st done"><div class="n">✓</div>Menunggu</div><div class="st done"><div class="n">✓</div>Diverifikasi</div><div class="st now"><div class="n">3</div>Diproses</div><div class="st"><div class="n">4</div>Selesai</div></div>
+<div class="tl"><i style="background:#3b82c4"></i><div><b>Petugas sedang menangani</b><small>Dinas PU · hari ini 08.15</small></div></div>
+<div class="tl"><i style="background:#6c5fd0"></i><div><b>Laporan diverifikasi</b><small>Kemarin 15.40</small></div></div>
+<div class="tl"><i style="background:#e2a912"></i><div><b>Laporan masuk</b><small>Kemarin 10.02 · 24 warga menyukai</small></div></div>
+<div class="vote"><div>Masih rusak (18)</div><div>Sudah diperbaiki (0)</div></div>
+</div>
+</body>

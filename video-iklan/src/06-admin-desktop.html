@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap');
+:root{--g9:#06372d;--g7:#0b5d4b;--bg:#f2f4f3;--ink:#16201d;--text:#33413c;--muted:#62716b;--line:#d9dfdc;--yel:#f2b705;--red:#c8362b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;position:relative;background:var(--bg);font-family:'Public Sans',sans-serif;color:var(--text);font-size:15px}
+.side{position:absolute;left:0;top:0;bottom:0;width:252px;background:var(--g9);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font:600 23px 'Barlow Semi Condensed';padding:2px 10px}
+.brand img{width:40px;height:40px;border-radius:9px;box-shadow:0 0 0 2px rgba(255,249,235,.9)}
+.who{color:#8fb3a7;font-size:12.5px;padding:8px 10px 16px;margin-bottom:8px;border-bottom:1px dashed rgba(255,255,255,.25)}
+.nav{display:flex;align-items:center;gap:12px;color:#b9d3ca;padding:8px 12px;border-radius:8px;font-weight:500}
+.nav img{width:34px;height:34px;padding:2px;border-radius:10px;background:#fff9eb}.nav.on{background:#fff;color:var(--g7);font-weight:600}
+.main{position:absolute;left:252px;right:0;top:0;bottom:0;padding:28px 36px}
+h2{display:inline-block;padding:8px 24px 9px;background:var(--g7);color:#fff;font:600 28px/1.1 'Barlow Semi Condensed';border-radius:10px;outline:1.5px solid rgba(255,255,255,.9);outline-offset:-5px;box-shadow:0 0 0 1px var(--g9);margin-bottom:20px}
+.seg{display:flex;gap:12px;margin-bottom:16px}
+.seg div{display:flex;align-items:center;gap:12px;min-width:250px;padding:8px 16px 8px 10px;border:2px solid #c3cbc7;border-radius:14px;background:#fff;color:var(--ink)}
+.seg img{width:38px;height:38px;padding:3px;border-radius:10px;background:#fff9eb}
+.seg .t{flex:1;font-weight:700;font-size:16px;line-height:1.1}.seg small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.seg .n{min-width:34px;padding:4px 10px;border-radius:99px;background:#e6ebe8;font-weight:700;text-align:center}
+.seg .on{background:var(--g7);border-color:var(--g7);color:#fff;box-shadow:0 4px 12px rgba(11,93,75,.3)}.seg .on small{color:#b9d8ce}.seg .on .n{background:var(--yel);color:#3a2a00}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12.5px;color:var(--muted);background:#f7f9f8;padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border:0}
+td img{width:68px;height:50px;object-fit:cover;border-radius:8px;display:block}td b{color:var(--ink)}td small{color:var(--muted);display:block}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600}.badge:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-menunggu{background:#fbf0cf;color:#7a5600}.s-diverifikasi{background:#e8e6f8;color:#453d9a}.s-diproses{background:#dde9f8;color:#1a4f90}
+.p{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600}.hi{background:var(--red);color:#fff}.mid{background:#fbf0cf;color:#7a5600}.lo{background:#dcefe6;color:#0b5d4b}
+</style>
+<body>
+<div class="side"><div class="brand"><img src="../assets/logo.png">LaporJalan</div><div class="who">Dinas PU · Kota Contoh</div>
+<div class="nav"><img src="../assets/icons/beranda.png">Ringkasan</div><div class="nav"><img src="../assets/icons/peta.png">Peta</div><div class="nav on"><img src="../assets/icons/buat-laporan.png">Laporan</div><div class="nav"><img src="../assets/icons/statistik.png">Statistik wilayah</div></div>
+<div class="main"><h2>Laporan</h2>
+<div class="seg"><div class="on"><img src="../assets/icons/informasi.png"><span class="t">Belum selesai<small>Perlu ditangani</small></span><span class="n">12</span></div><div><img src="../assets/icons/berhasil.png"><span class="t">Sudah selesai<small>Sudah diperbaiki</small></span><span class="n">8</span></div></div>
+<div class="panel"><table><thead><tr><th>Foto</th><th>Judul / jenis</th><th>Wilayah</th><th>Prioritas</th><th>Status</th></tr></thead><tbody>
+<tr><td><img src="../assets/foto/area-berbahaya.png"></td><td><b>Lubang besar di tengah jalan</b><small>Area berbahaya · Parah · 9 Nov</small></td><td>Sukamaju, Kota Contoh</td><td><span class="p hi">Tinggi · 92</span></td><td><span class="badge s-diproses">Diproses</span></td></tr>
+<tr><td><img src="../assets/foto/jalan-retak.png"></td><td><b>Aspal retak memanjang</b><small>Jalan retak · Sedang · 9 Nov</small></td><td>Kenanga, Kota Contoh</td><td><span class="p mid">Sedang · 61</span></td><td><span class="badge s-diverifikasi">Diverifikasi</span></td></tr>
+<tr><td><img src="../assets/foto/trotoar-rusak.png"></td><td><b>Trotoar pecah dan miring</b><small>Trotoar rusak · Sedang · 8 Nov</small></td><td>Cempaka, Kota Contoh</td><td><span class="p mid">Sedang · 54</span></td><td><span class="badge s-menunggu">Menunggu</span></td></tr>
+<tr><td><img src="../assets/foto/jalan-berlubang.png"></td><td><b>Lubang dalam di depan sekolah</b><small>Jalan berlubang · Parah · 8 Nov</small></td><td>Melati, Kota Contoh</td><td><span class="p hi">Tinggi · 84</span></td><td><span class="badge s-menunggu">Menunggu</span></td></tr>
+</tbody></table></div></div>
+</body>

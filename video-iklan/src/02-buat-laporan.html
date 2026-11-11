@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="layar.css">
+<style>
+.f{padding:0 16px}.ph{width:100%;height:190px;object-fit:cover;border-radius:16px;display:block;border:1px solid var(--line)}
+.lbl{font-weight:700;color:var(--ink);margin:14px 0 6px;font-size:13.5px}
+.in{background:#fff;border:1px solid #c3cbc7;border-radius:12px;padding:11px 12px;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border:1.5px solid #c3cbc7;border-radius:99px;background:#fff;font-weight:600;font-size:12.5px}
+.chip img{width:26px;height:26px}.chip.on{background:var(--g7);border-color:var(--g7);color:#fff}
+.loc{display:flex;gap:10px;align-items:center;background:var(--cream);border:1px solid #efe0b8;border-radius:12px;padding:10px 12px}
+.loc img{width:38px;height:38px}.loc b{display:block;color:var(--ink)}.loc small{color:var(--muted)}
+.send{position:absolute;left:16px;right:16px;bottom:22px}
+.chk{width:18px;height:18px;border-radius:50%;background:var(--g7);color:#fff;display:inline-grid;place-items:center;font-size:11px;margin-left:auto}
+</style>
+<body>
+<div class="status"><span>09.42</span><span>5G<i></i></span></div>
+<div class="top"><img src="../assets/logo.png"><h1>Buat laporan</h1></div>
+<div class="f">
+<img class="ph" src="../assets/foto/jalan-berlubang.png">
+<div class="lbl">Judul</div><div class="in">Lubang dalam di depan sekolah</div>
+<div class="lbl">Jenis kerusakan</div>
+<div class="chips"><div class="chip on"><img src="../assets/icons/jalan-berlubang.png">Berlubang</div><div class="chip"><img src="../assets/icons/jalan-retak.png">Retak</div><div class="chip"><img src="../assets/icons/trotoar-rusak.png">Trotoar</div><div class="chip"><img src="../assets/icons/area-berbahaya.png">Berbahaya</div></div>
+<div class="lbl">Lokasi</div>
+<div class="loc"><img src="../assets/icons/lokasi.png"><div><b>Terisi otomatis</b><small>Jl. Melati Raya, Kel. Sukamaju</small></div><span class="chk">✓</span></div>
+</div>
+<div class="send btn">Kirim laporan</div>
+</body>

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="layar.css">
+<style>
+.map{position:absolute;left:0;right:0;top:92px;bottom:76px;background:#e9efe6;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:44px;height:44px;transform:translate(-50%,-100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.pin.big{width:62px;height:62px}
+.leg{position:absolute;top:8px;left:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap}
+.leg span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 7px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:5px}
+.leg i{width:9px;height:9px;border-radius:50%}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;padding:12px;display:flex;gap:12px}
+.sheet img{width:70px;height:70px;border-radius:10px;object-fit:cover}.sheet b{display:block;color:var(--ink)}.sheet small{color:var(--muted);display:block;margin:2px 0 6px}
+</style>
+<body>
+<div class="status"><span>09.43</span><span>5G<i></i></span></div>
+<div class="top"><img src="../assets/logo.png"><h1>Peta laporan</h1></div>
+<div class="map">
+<svg viewBox="0 0 360 632" preserveAspectRatio="xMidYMid slice">
+<rect width="360" height="632" fill="#e9efe6"/>
+<rect x="20" y="30" width="120" height="90" rx="8" fill="#cfe4cf"/><rect x="230" y="470" width="110" height="120" rx="8" fill="#cfe4cf"/>
+<rect x="215" y="40" width="130" height="70" rx="6" fill="#dcd9d0"/><rect x="20" y="360" width="100" height="80" rx="6" fill="#dcd9d0"/><rect x="40" y="480" width="150" height="100" rx="6" fill="#dcd9d0"/>
+<g stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-10 160 L370 200"/><path d="M170 -10 L190 650"/><path d="M-10 330 L370 300"/><path d="M-10 450 L370 470"/><path d="M60 -10 L90 650"/></g>
+<g stroke="#f7d982" stroke-width="3" fill="none" stroke-dasharray="8 8"><path d="M-10 160 L370 200"/><path d="M170 -10 L190 650"/></g>
+<path d="M-10 590 Q180 520 370 580" stroke="#9cc4dc" stroke-width="22" fill="none" opacity=".7"/>
+</svg>
+<div class="leg"><span><i style="background:#e2a912"></i>Menunggu</span><span><i style="background:#6c5fd0"></i>Diverifikasi</span><span><i style="background:#3b82c4"></i>Diproses</span><span><i style="background:#1f9d77"></i>Selesai</span></div>
+<img class="pin" style="left:74px;top:190px" src="../assets/icons/jalan-retak.png">
+<img class="pin" style="left:256px;top:240px" src="../assets/icons/trotoar-rusak.png">
+<img class="pin" style="left:120px;top:330px" src="../assets/icons/jalan-berlubang.png">
+<img class="pin" style="left:290px;top:400px" src="../assets/icons/jalan-retak.png">
+<img class="pin" style="left:60px;top:470px" src="../assets/icons/trotoar-terhalang.png">
+<img class="pin big" style="left:186px;top:300px" src="../assets/icons/area-berbahaya.png">
+<div class="card sheet"><img src="../assets/foto/area-berbahaya.png"><div><b>Lubang besar di tengah jalan</b><small>Jl. Melati Raya · 120 m dari kamu</small><span class="badge s-diproses">Diproses</span></div></div>
+</div>
+<div class="tabbar"><div><img src="../assets/icons/beranda.png">Beranda</div><div class="on"><img src="../assets/icons/peta.png">Peta</div><div><img src="../assets/icons/buat-laporan.png">Lapor</div><div><img src="../assets/icons/statistik.png">Statistik</div><div><img src="../assets/icons/profil.png">Profil</div></div>
+</body>

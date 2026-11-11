@@ -1,0 +1,22 @@
+# Naskah Voice-Over Iklan LaporJalan (30 Detik)
+Suara: id-ID-GadisNeural (Edge-TTS)
+Rate: +20%
+Target Waktu: 00:00 - 00:27.5 (Tahan 2.5 detik kartu penutup hingga 00:30.0)
+
+[00:00 - 00:04] Adegan 1 (Hook):
+"Jalan rusak di depan rumahmu... sudah berapa lama dibiarkan?"
+
+[00:04 - 00:07] Adegan 2 (Brand Reveal):
+"Kini ada LaporJalan!"
+
+[00:07 - 00:13] Adegan 3 (Fitur Lapor):
+"Cukup foto kerusakannya, lokasi otomatis terdeteksi, langsung kirim."
+
+[00:13 - 00:19] Adegan 4 (Peta & Status):
+"Pantau statusnya di peta, dari verifikasi sampai selesai diperbaiki."
+
+[00:19 - 00:25] Adegan 5 (Peringatan Bahaya):
+"Lewat dekat area berbahaya? Kamu langsung diberi tahu."
+
+[00:25 - 00:30] Adegan 6 (Solusi & Outro):
+"LaporJalan! Laporkan, pantau, sampai diperbaiki."

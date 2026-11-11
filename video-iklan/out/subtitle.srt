@@ -1,0 +1,23 @@
+1
+00:00:00,200 --> 00:00:03,900
+Jalan rusak di depan rumahmu... sudah berapa lama dibiarkan?
+
+2
+00:00:04,300 --> 00:00:06,500
+Kini ada LaporJalan!
+
+3
+00:00:07,200 --> 00:00:12,300
+Cukup foto kerusakannya, lokasi otomatis terdeteksi, langsung kirim.
+
+4
+00:00:13,200 --> 00:00:17,900
+Pantau statusnya di peta, dari verifikasi sampai selesai diperbaiki.
+
+5
+00:00:19,200 --> 00:00:23,900
+Lewat dekat area berbahaya? Kamu langsung diberi tahu.
+
+6
+00:00:25,200 --> 00:00:28,300
+LaporJalan! Laporkan, pantau, sampai diperbaiki.

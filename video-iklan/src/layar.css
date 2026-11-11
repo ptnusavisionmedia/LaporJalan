@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap');
+:root{--g9:#06372d;--g7:#0b5d4b;--g6:#12705a;--g1:#e2efea;--bg:#f2f4f3;--cream:#fff9eb;--ink:#16201d;--text:#33413c;--muted:#62716b;--line:#d9dfdc;--yel:#f2b705;--red:#c8362b;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:360px;height:800px;overflow:hidden;position:relative;background:var(--bg);font-family:'Public Sans',sans-serif;color:var(--text);font-size:14px}
+h1,h2,h3,.d{font-family:'Barlow Semi Condensed',sans-serif;color:var(--ink);font-weight:700}
+.status{height:30px;display:flex;justify-content:space-between;align-items:center;padding:6px 20px 0;font-size:12px;font-weight:600;color:var(--ink)}
+.status i{display:inline-block;width:16px;height:9px;border:1.5px solid currentColor;border-radius:3px;margin-left:6px;position:relative}
+.top{display:flex;align-items:center;gap:10px;padding:8px 16px 10px;background:var(--bg)}
+.top img{width:34px;height:34px;border-radius:8px}.top h1{font-size:22px}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:76px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:flex-start;padding-top:8px}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);width:20%}
+.tabbar div.on{color:var(--g7)}.tabbar img{width:32px;height:32px;opacity:.55}.tabbar .on img{opacity:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(22,32,29,.06)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-menunggu{background:#fbf0cf;color:#7a5600}.s-diverifikasi{background:#e8e6f8;color:#453d9a}.s-diproses{background:#dde9f8;color:#1a4f90}.s-selesai{background:#dcefe6;color:#0b5d4b}
+.btn{display:block;text-align:center;background:var(--g7);color:#fff;font-weight:700;font-size:16px;padding:14px;border-radius:12px}
