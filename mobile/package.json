@@ -34,7 +34,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "update": "eas update --branch preview --message",
+    "update": "npx eas-cli@latest update --branch preview --environment preview --message",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
