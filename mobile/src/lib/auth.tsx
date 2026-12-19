@@ -86,8 +86,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [uid]);
 
   const updateUsername = async (value: string) => {
-    const name = value.trim().toLowerCase();
-    if (!USERNAME_RE.test(name)) throw new Error('Username 3-20 karakter: huruf kecil, angka, atau _.');
+    const name = value.trim();
+    if (name.length < 3 || name.length > 30) throw new Error('Username 3-30 karakter.');
     const { data, error } = await supabase.rpc('set_my_username', { new_username: name });
     if (error) throw new Error(friendly(error.message));
     setProfileName((data as string) ?? name);

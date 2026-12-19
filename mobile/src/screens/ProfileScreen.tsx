@@ -4,7 +4,7 @@ import { toggleAlerts, useAlertsEnabled } from '../lib/proximity';
 import { diagnoseAlerts } from '../lib/proximityTask';
 import { alert } from '../components/Dialog';
 import { Icon } from '../components/Icon';
-import { USERNAME_RE, useAuth } from '../lib/auth';
+import { useAuth } from '../lib/auth';
 import { colors, fonts } from '../lib/theme';
 import { ReportList } from './FeedScreen';
 
@@ -23,8 +23,8 @@ export function ProfileScreen() {
   };
 
   const saveName = async () => {
-    const name = draft.trim().toLowerCase();
-    if (!USERNAME_RE.test(name)) return setErr('Username 3-20 karakter: huruf kecil, angka, atau _.');
+    const name = draft.trim();
+    if (name.length < 3 || name.length > 30) return setErr('Username 3-30 karakter.');
     if (name === username) return setEditing(false);
     setSaving(true);
     setErr('');
@@ -53,9 +53,6 @@ export function ProfileScreen() {
       </View>
       <View style={{ flex: 1 }}>
         <Text style={[styles.name, { color: '#fff' }]}>@{username}</Text>
-        <Pressable onPress={openEdit} hitSlop={8} accessibilityRole="button" accessibilityLabel="Ubah username">
-          <Text style={styles.editLink}>Ubah username</Text>
-        </Pressable>
         <Text style={[styles.sub, { color: '#C9CCE8' }]}>Warga pelapor</Text>
       </View>
       <Pressable onPress={confirmLogout} style={styles.logout}>
@@ -63,6 +60,14 @@ export function ProfileScreen() {
         <Text style={{ color: colors.danger, fontFamily: fonts.displayBold }}>Keluar</Text>
       </Pressable>
     </View>
+    <Pressable
+      onPress={openEdit}
+      style={({ pressed }) => [styles.editBtn, pressed && { opacity: 0.85 }]}
+      accessibilityRole="button"
+      accessibilityLabel="Ubah username"
+    >
+      <Text style={styles.editBtnText}>✎  Ubah username</Text>
+    </Pressable>
     <View style={styles.alertRow}>
       <Icon name="sekitar-saya" size={40} />
       <View style={{ flex: 1 }}>
@@ -91,7 +96,7 @@ export function ProfileScreen() {
         <KeyboardAvoidingView style={styles.backdrop} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Ubah username</Text>
-            <Text style={styles.sub}>3-20 karakter: huruf kecil, angka, atau _.</Text>
+            <Text style={styles.sub}>3-30 karakter, bebas. Boleh sama dengan pengguna lain.</Text>
             <TextInput
               style={styles.input}
               value={draft}
@@ -99,7 +104,7 @@ export function ProfileScreen() {
               autoCapitalize="none"
               autoCorrect={false}
               autoFocus
-              placeholder="contoh: budi_123"
+              placeholder="contoh: Budi Santoso"
               placeholderTextColor={colors.muted}
             />
             {!!err && <Text style={styles.err}>{err}</Text>}
@@ -119,7 +124,8 @@ export function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  editLink: { color: '#C9CCE8', fontSize: 12, textDecorationLine: 'underline', marginTop: 2 },
+  editBtn: { backgroundColor: colors.primary, borderRadius: 12, minHeight: 52, alignItems: 'center', justifyContent: 'center', marginBottom: 14, paddingHorizontal: 16 },
+  editBtnText: { color: '#fff', fontFamily: fonts.displayBold, fontSize: 18 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', padding: 24 },
   card: { backgroundColor: '#fff', borderRadius: 16, padding: 20, width: '100%', maxWidth: 420, alignSelf: 'center' },
   cardTitle: { fontSize: 22, fontFamily: fonts.displayBold, color: colors.ink, marginBottom: 4 },
