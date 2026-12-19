@@ -22,7 +22,7 @@ import { EyeIcon } from '../components/EyeIcon';
 type AuthStack = { Login: undefined; Register: undefined; Tabs: undefined; ReportDetail: { id: string } };
 
 function AuthForm({ mode, onSwitch }: { mode: 'login' | 'register'; onSwitch: () => void }) {
-  const { signIn, signUp } = useAuth();
+  const { signIn, signUp, signInWithGoogle } = useAuth();
   const insets = useSafeAreaInsets();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -40,6 +40,18 @@ function AuthForm({ mode, onSwitch }: { mode: 'login' | 'register'; onSwitch: ()
     try {
       if (isLogin) await signIn(username, password);
       else await signUp(username, password);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Terjadi kesalahan.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const google = async () => {
+    setError('');
+    setBusy(true);
+    try {
+      await signInWithGoogle();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Terjadi kesalahan.');
     } finally {
@@ -133,6 +145,16 @@ function AuthForm({ mode, onSwitch }: { mode: 'login' | 'register'; onSwitch: ()
             <Sticker color={colors.primary} radius={10} style={{ marginTop: 20 }} onPress={busy ? undefined : submit} innerStyle={styles.btn}>
               {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>{isLogin ? 'Masuk' : 'Daftar sekarang'}</Text>}
             </Sticker>
+
+            <View style={styles.orRow}>
+              <View style={styles.orLine} />
+              <Text style={styles.orText}>atau</Text>
+              <View style={styles.orLine} />
+            </View>
+            <Pressable onPress={busy ? undefined : google} style={styles.googleBtn} accessibilityRole="button" accessibilityLabel="Masuk dengan Google">
+              <Text style={styles.googleG}>G</Text>
+              <Text style={styles.googleText}>{isLogin ? 'Masuk dengan Google' : 'Daftar dengan Google'}</Text>
+            </Pressable>
           </Sticker>
 
           <Pressable onPress={onSwitch} style={{ marginTop: 22 }}>
@@ -183,5 +205,11 @@ const styles = StyleSheet.create({
   btnText: { color: '#fff', fontWeight: '700', fontSize: 16 },
   error: { color: colors.danger, marginTop: 12, fontWeight: '600' },
   warn: { backgroundColor: '#FDF4D6', color: colors.ink, padding: 10, borderRadius: 8, marginTop: 10, borderWidth: 1, borderColor: '#ECD68A' },
+  orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 18 },
+  orLine: { flex: 1, height: 1, backgroundColor: '#C3CBC7' },
+  orText: { color: colors.muted },
+  googleBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 14, paddingVertical: 13, borderRadius: 10, borderWidth: 1, borderColor: '#C3CBC7', backgroundColor: '#fff' },
+  googleG: { fontSize: 18, fontWeight: '800', color: '#4285F4' },
+  googleText: { fontWeight: '700', fontSize: 16, color: colors.ink },
   switch: { textAlign: 'center', color: colors.text },
 });

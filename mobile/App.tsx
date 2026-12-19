@@ -18,6 +18,7 @@ import { ReportDetailScreen } from './src/screens/ReportDetailScreen';
 import { MapScreen } from './src/screens/MapScreen';
 import { StatsScreen } from './src/screens/StatsScreen';
 import { ProximityBanner } from './src/lib/proximity';
+import { useAutoUpdate } from './src/lib/autoUpdate';
 
 type RootParams = {
   Tabs: undefined;
@@ -150,6 +151,7 @@ function Root() {
 }
 
 export default function App() {
+  useAutoUpdate();
   const [fontsLoaded] = useFonts({ BarlowSemiCondensed_600SemiBold, BarlowSemiCondensed_700Bold });
   if (!fontsLoaded) return null;
   return (

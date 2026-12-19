@@ -2,6 +2,7 @@
   "expo": {
     "name": "LaporJalan",
     "slug": "laporjalan",
+    "scheme": "laporjalan",
     "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -31,7 +32,8 @@
           "color": "#0B5D4B"
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-web-browser"
     ],
     "ios": {
       "supportsTablet": true,
@@ -49,7 +51,23 @@
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION"
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS"
       ]
     },
     "web": {
@@ -57,15 +75,15 @@
     },
     "extra": {
       "eas": {
-        "projectId": "8d9c4f04-f4d1-43f9-9a07-0b85d8b5208c"
+        "projectId": "d21f6e8d-bb16-444e-872a-4d59846fc409"
       }
     },
-    "owner": "nusaaplikasis-team",
+    "owner": "smartglobalnusantara",
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/8d9c4f04-f4d1-43f9-9a07-0b85d8b5208c"
+      "url": "https://u.expo.dev/d21f6e8d-bb16-444e-872a-4d59846fc409"
     }
   }
 }
