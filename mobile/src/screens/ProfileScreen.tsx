@@ -31,7 +31,8 @@ export function ProfileScreen() {
     try {
       await updateUsername(name);
       setEditing(false);
-      alert('Username diperbarui', `Sekarang kamu tampil sebagai @${name}.`);
+      // Beri jeda supaya Modal edit sudah tertutup sebelum dialog sukses tampil (Android).
+      setTimeout(() => alert('Username diperbarui', `Sekarang kamu tampil sebagai @${name}.`), 350);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'Gagal menyimpan.');
     } finally {
@@ -62,6 +63,8 @@ export function ProfileScreen() {
     </View>
     <Pressable
       onPress={openEdit}
+      hitSlop={8}
+      android_ripple={{ color: 'rgba(255,255,255,0.25)' }}
       style={({ pressed }) => [styles.editBtn, pressed && { opacity: 0.85 }]}
       accessibilityRole="button"
       accessibilityLabel="Ubah username"
