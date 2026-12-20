@@ -397,3 +397,16 @@ tr.click:hover { background: #f7f9f8; }
 .select-option.active { background: var(--green-100); color: var(--ink); }
 .select-option.selected { font-weight: 700; color: var(--green-700); }
 .select-option svg { color: var(--green-700); flex: none; }
+
+/* Penampil foto di dalam halaman */
+.photo-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
+.lightbox { position: fixed; inset: 0; z-index: 2000; background: rgba(8, 14, 12, 0.92); display: flex; flex-direction: column; }
+.lightbox-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: #fff; flex-shrink: 0; }
+.lightbox-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.lightbox-btn { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.lightbox-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.lightbox-close { font-size: 18px; padding: 8px 14px; }
+.lightbox-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 14px 18px; overflow: auto; }
+.lightbox-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; cursor: zoom-in; user-select: none; }
+.lightbox-stage.zoomed { display: block; text-align: center; }
+.lightbox-stage.zoomed img { max-width: none; max-height: none; width: auto; cursor: zoom-out; }
