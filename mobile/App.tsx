@@ -10,7 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { AuthProvider, useAuth } from './src/lib/auth';
 import { colors, fonts } from './src/lib/theme';
 import { useFonts, BarlowSemiCondensed_600SemiBold, BarlowSemiCondensed_700Bold } from '@expo-google-fonts/barlow-semi-condensed';
-import { LoginScreen, RegisterScreen } from './src/screens/AuthScreens';
+import { LoginScreen } from './src/screens/AuthScreens';
 import { FeedScreen, ReportsDoneScreen } from './src/screens/FeedScreen';
 import { CreateReportScreen } from './src/screens/CreateReportScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
@@ -25,7 +25,6 @@ type RootParams = {
   ReportDetail: { id: string };
   ReportsDone: undefined;
   Login: undefined;
-  Register: undefined;
 };
 
 // Latar semua layar dibuat sama dengan warna aplikasi, supaya tidak ada kilatan hitam saat berpindah halaman.
@@ -142,7 +141,6 @@ function Root() {
         ) : (
           <>
             <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false, animation: 'fade' }} />
-            <Stack.Screen name="Register" component={RegisterScreen} options={{ headerShown: false, animation: 'fade' }} />
           </>
         )}
       </Stack.Navigator>

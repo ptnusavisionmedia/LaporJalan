@@ -8,7 +8,7 @@ Aplikasi pelaporan jalan rusak.
 | Web admin | `admin/` | React + Vite | Admin |
 | Database & auth & foto | `supabase/schema.sql` | Supabase | — |
 
-**Fitur mobile:** daftar & login (username + password), foto kerusakan dari kamera/galeri, lokasi otomatis, feed semua laporan (seperti sosmed), suka & komentar, lihat status laporan + tanggapan admin, riwayat laporan sendiri.
+**Fitur mobile:** masuk dengan Google (akun baru dibuat otomatis; username + password hanya untuk akun lama), ubah username, foto kerusakan dari kamera/galeri, lokasi otomatis, feed semua laporan (seperti sosmed), suka & komentar, lihat status laporan + tanggapan admin, riwayat laporan sendiri.
 
 **Fitur web admin:** login admin (username + password), ringkasan statistik, daftar semua laporan (cari + filter status), ubah status (menunggu / diproses / selesai / ditolak), beri tanggapan, hapus laporan & komentar, daftar pengguna.
 
@@ -59,7 +59,7 @@ Fungsinya ada di `supabase/functions/analyze-report/`. Hasil AI hanya **saran** 
 
 ### Akun instansi
 
-Instansi mendaftar seperti warga lewat aplikasi, lalu admin membuka web admin → **Pengguna & Instansi** → **Atur**, ubah peran jadi *instansi*, isi nama instansi dan wilayah kewenangan (misal tingkat *Kabupaten/Kota*, nama *Bandung*). Instansi hanya melihat dan mengelola laporan yang kolom wilayahnya sama dengan itu; admin melihat semuanya.
+Web admin hanya menerima username/email + password, jadi akun instansi dibuat admin di Supabase: **Authentication → Users → Add user**, email `namainstansi@laporjalan.app` + password, centang *Auto Confirm User*. Setelah itu buka web admin → **Pengguna & Instansi** → **Atur**, ubah peran jadi *instansi*, isi nama instansi dan wilayah kewenangan (misal tingkat *Kabupaten/Kota*, nama *Bandung*). Instansi hanya melihat dan mengelola laporan yang kolom wilayahnya sama dengan itu; admin melihat semuanya.
 
 ## 3. Jalankan web admin
 
@@ -115,7 +115,7 @@ iOS tidak disertakan karena butuh akun Apple Developer berbayar.
 Jika sebelumnya sempat menjalankan migrasi notifikasi, jalankan `supabase/migration_03_hapus_notifikasi.sql` untuk membersihkannya.
 ## Catatan
 
-- Username: 3–20 karakter, huruf kecil / angka / `_`. Password minimal 6 karakter.
+- Username (nama tampilan): 3–30 karakter, bebas, boleh sama dengan pengguna lain. Nama login akun lama disimpan terpisah di kolom `login_name`.
 - Pengguna biasa tidak bisa mengubah status laporan (dijaga trigger + RLS di database); hanya admin.
 - Akun admin tidak bisa dibuat dari aplikasi mobile, hanya lewat langkah di atas.
 - Kunci `anon` memang publik; keamanan data bergantung pada RLS di `schema.sql`. Jangan pernah memakai `service_role` key di aplikasi ini.

@@ -34,7 +34,7 @@ import { colors, fixedCount, statusMeta, stillDamagedCount, timeAgo, fonts } fro
 import { Chips, StatusBadge } from '../components/ReportCard';
 
 type Props = NativeStackScreenProps<
-  { Login: undefined; Register: undefined; Tabs: undefined; ReportDetail: { id: string } },
+  { Login: undefined; Tabs: undefined; ReportDetail: { id: string } },
   'ReportDetail'
 >;
 
