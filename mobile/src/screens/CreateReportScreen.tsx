@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -17,7 +17,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as Location from 'expo-location';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../lib/auth';
-import { analyzeImage, createReport } from '../lib/api';
+import { analyzeImage, createReport, newReportId } from '../lib/api';
 import { categoryMeta, CATEGORIES, colors, severityMeta, TRAFFICS, fonts } from '../lib/theme';
 import type { AiResult, Category, Traffic } from '../lib/types';
 
@@ -47,6 +47,8 @@ export function CreateReportScreen() {
   const [analyzing, setAnalyzing] = useState(false);
   const [locating, setLocating] = useState(false);
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false); // kunci langsung; state `busy` baru berlaku setelah render berikutnya
+  const reportId = useRef<string | null>(null); // tetap sama saat kirim ulang, baru lagi saat ganti foto / reset
 
   const fillLocation = async () => {
     setLocating(true);
@@ -98,6 +100,7 @@ export function CreateReportScreen() {
       source === 'camera' ? await ImagePicker.launchCameraAsync(opts) : await ImagePicker.launchImageLibraryAsync(opts);
     if (!res.canceled) {
       const b64 = res.assets[0].base64 ?? null;
+      reportId.current = null;
       setImageUri(res.assets[0].uri);
       setImageBase64(b64);
       if (!coords) fillLocation();
@@ -106,6 +109,7 @@ export function CreateReportScreen() {
   };
 
   const reset = () => {
+    reportId.current = null;
     setImageUri(null);
     setImageBase64(null);
     setTitle('');
@@ -120,11 +124,15 @@ export function CreateReportScreen() {
   };
 
   const submit = async () => {
+    if (sending.current) return;
     if (!imageUri || !imageBase64) return alert('Foto belum ada', 'Ambil foto kerusakan terlebih dahulu.');
     if (title.trim().length < 3) return alert('Judul terlalu pendek', 'Isi judul minimal 3 karakter.');
+    sending.current = true;
     setBusy(true);
+    reportId.current ??= newReportId();
     try {
       await createReport({
+        id: reportId.current,
         userId: session!.user.id,
         title: title.trim(),
         description: description.trim(),
@@ -148,6 +156,7 @@ export function CreateReportScreen() {
     } catch (e) {
       alert('Gagal mengirim', e instanceof Error ? e.message : 'Coba lagi.');
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };

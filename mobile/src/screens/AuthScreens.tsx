@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -30,6 +31,7 @@ function AuthForm({ mode, onSwitch }: { mode: 'login' | 'register'; onSwitch: ()
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
   const isLogin = mode === 'login';
 
   const submit = async () => {
@@ -50,12 +52,14 @@ function AuthForm({ mode, onSwitch }: { mode: 'login' | 'register'; onSwitch: ()
   const google = async () => {
     setError('');
     setBusy(true);
+    setGoogleBusy(true);
     try {
       await signInWithGoogle();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Terjadi kesalahan.');
     } finally {
       setBusy(false);
+      setGoogleBusy(false);
     }
   };
 
@@ -142,27 +146,54 @@ function AuthForm({ mode, onSwitch }: { mode: 'login' | 'register'; onSwitch: ()
 
             {!!error && <Text style={styles.error}>{error}</Text>}
 
-            <Sticker color={colors.primary} radius={10} style={{ marginTop: 20 }} onPress={busy ? undefined : submit} innerStyle={styles.btn}>
-              {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>{isLogin ? 'Masuk' : 'Daftar sekarang'}</Text>}
-            </Sticker>
+            <Pressable
+              onPress={busy ? undefined : submit}
+              disabled={busy}
+              android_ripple={{ color: 'rgba(255,255,255,0.2)' }}
+              style={({ pressed }) => [styles.primaryBtn, pressed && { backgroundColor: colors.primaryDark }]}
+              accessibilityRole="button"
+              accessibilityLabel={isLogin ? 'Masuk' : 'Daftar sekarang'}
+            >
+              {busy && !googleBusy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>{isLogin ? 'Masuk' : 'Daftar sekarang'}</Text>}
+            </Pressable>
 
             <View style={styles.orRow}>
               <View style={styles.orLine} />
               <Text style={styles.orText}>atau</Text>
               <View style={styles.orLine} />
             </View>
-            <Pressable onPress={busy ? undefined : google} style={styles.googleBtn} accessibilityRole="button" accessibilityLabel="Masuk dengan Google">
-              <Text style={styles.googleG}>G</Text>
-              <Text style={styles.googleText}>{isLogin ? 'Masuk dengan Google' : 'Daftar dengan Google'}</Text>
+
+            <Pressable
+              onPress={busy ? undefined : google}
+              disabled={busy}
+              android_ripple={{ color: 'rgba(0,0,0,0.06)' }}
+              style={({ pressed }) => [styles.googleBtn, pressed && { backgroundColor: '#F4F6F5' }, busy && { opacity: 0.6 }]}
+              accessibilityRole="button"
+              accessibilityLabel={isLogin ? 'Masuk dengan Google' : 'Daftar dengan Google'}
+            >
+              {googleBusy ? (
+                <ActivityIndicator color={colors.primary} />
+              ) : (
+                <>
+                  <Image source={require('../../assets/google-g.png')} style={styles.googleLogo} />
+                  <Text style={styles.googleText}>{isLogin ? 'Masuk dengan Google' : 'Daftar dengan Google'}</Text>
+                </>
+              )}
             </Pressable>
           </Sticker>
 
-          <Pressable onPress={onSwitch} style={{ marginTop: 22 }}>
-            <Text style={styles.switch}>
-              {isLogin ? 'Belum punya akun? ' : 'Sudah punya akun? '}
-              <Text style={{ color: colors.primary, fontWeight: '700' }}>{isLogin ? 'Daftar' : 'Masuk'}</Text>
-            </Text>
-          </Pressable>
+          <View style={styles.switchWrap}>
+            <Text style={styles.switch}>{isLogin ? 'Belum punya akun?' : 'Sudah punya akun?'}</Text>
+            <Pressable
+              onPress={onSwitch}
+              android_ripple={{ color: 'rgba(11,93,75,0.12)' }}
+              style={({ pressed }) => [styles.switchBtn, pressed && { backgroundColor: colors.primarySoft }]}
+              accessibilityRole="button"
+              accessibilityLabel={isLogin ? 'Buat akun baru' : 'Masuk ke akun'}
+            >
+              <Text style={styles.switchBtnText}>{isLogin ? 'Buat akun baru' : 'Masuk ke akun'}</Text>
+            </Pressable>
+          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -205,11 +236,16 @@ const styles = StyleSheet.create({
   btnText: { color: '#fff', fontWeight: '700', fontSize: 16 },
   error: { color: colors.danger, marginTop: 12, fontWeight: '600' },
   warn: { backgroundColor: '#FDF4D6', color: colors.ink, padding: 10, borderRadius: 8, marginTop: 10, borderWidth: 1, borderColor: '#ECD68A' },
-  orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 18 },
-  orLine: { flex: 1, height: 1, backgroundColor: '#C3CBC7' },
-  orText: { color: colors.muted },
-  googleBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 14, paddingVertical: 13, borderRadius: 10, borderWidth: 1, borderColor: '#C3CBC7', backgroundColor: '#fff' },
-  googleG: { fontSize: 18, fontWeight: '800', color: '#4285F4' },
-  googleText: { fontWeight: '700', fontSize: 16, color: colors.ink },
+  primaryBtn: { marginTop: 22, height: 54, borderRadius: 12, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', shadowColor: colors.primary, shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3, overflow: 'hidden' },
+  primaryText: { color: '#fff', fontWeight: '700', fontSize: 17, letterSpacing: 0.2 },
+  orRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 20 },
+  orLine: { flex: 1, height: 1, backgroundColor: colors.line },
+  orText: { color: colors.muted, fontSize: 13 },
+  googleBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12, marginTop: 16, height: 54, borderRadius: 12, borderWidth: 1.5, borderColor: '#DADCE0', backgroundColor: '#fff', overflow: 'hidden' },
+  googleLogo: { width: 22, height: 22 },
+  googleText: { fontWeight: '600', fontSize: 16, color: '#1F2937' },
+  switchWrap: { marginTop: 24, alignItems: 'center', gap: 10 },
+  switchBtn: { width: '100%', height: 52, borderRadius: 12, borderWidth: 2, borderColor: colors.primary, alignItems: 'center', justifyContent: 'center', backgroundColor: 'transparent', overflow: 'hidden' },
+  switchBtnText: { color: colors.primary, fontWeight: '700', fontSize: 16 },
   switch: { textAlign: 'center', color: colors.text },
 });

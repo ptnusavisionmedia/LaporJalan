@@ -103,7 +103,16 @@ export async function deleteReport(report: Report) {
   }
 }
 
+/** ID laporan dibuat di app, supaya pengiriman ulang laporan yang sama tidak menjadi laporan baru. */
+export function newReportId(): string {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const n = Math.floor(Math.random() * 16);
+    return (c === 'x' ? n : (n & 3) | 8).toString(16);
+  });
+}
+
 interface NewReport {
+  id: string;
   userId: string;
   title: string;
   description: string;
@@ -148,6 +157,7 @@ export async function replaceReportImage(report: Report, userId: string, imageBa
 export async function createReport(r: NewReport) {
   const { path, publicUrl } = await uploadReportImage(r.userId, r.imageBase64);
   const { error } = await supabase.from('reports').insert({
+    id: r.id,
     user_id: r.userId,
     title: r.title,
     description: r.description,
@@ -167,8 +177,10 @@ export async function createReport(r: NewReport) {
     ai_confidence: r.ai?.confidence ?? null,
     ai_summary: r.ai?.summary ?? null,
   });
-  if (error) {
-    await supabase.storage.from('report-images').remove([path]);
-    throw error;
-  }
+  if (!error) return;
+  // ID sudah ada: kiriman sebelumnya ternyata berhasil (hanya balasannya yang hilang). Anggap terkirim.
+  const alreadySent = error.code === '23505' && error.message.includes('reports_pkey');
+  // Foto hanya dihapus bila server pasti menolak. Saat koneksi putus, laporan mungkin sudah tersimpan dan memakai foto ini.
+  if (error.code) await supabase.storage.from('report-images').remove([path]);
+  if (!alreadySent) throw error;
 }
